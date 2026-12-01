@@ -117,9 +117,9 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 
 [[package]]
 name = "carta"
-version = "0.0.14"
+version = "0.0.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4385cf8704db5d9d3c2169098f2d17ed68703f7208a24c0e0494dad4082bcf05"
+checksum = "bf36b5753d3b4b0b187d8a589d5eeca274e4c06ddcaf82089009b7a8bded48cc"
 dependencies = [
  "carta-ast",
  "carta-core",
@@ -137,9 +137,9 @@ dependencies = [
 
 [[package]]
 name = "carta-ast"
-version = "0.0.14"
+version = "0.0.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "687e55d077685d7403c0649f2f59ac776e64feeb4b3bd4089851274a32f1774b"
+checksum = "8f5f35d0b47dce56ac58995415473883dccbbb43a1ee8a164fe2cc41b950e0a8"
 dependencies = [
  "compact_str",
  "itoa",
@@ -153,9 +153,9 @@ dependencies = [
 
 [[package]]
 name = "carta-core"
-version = "0.0.14"
+version = "0.0.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "49fa5581103a8cb87f5782a95bfbe78e0ad1435f5e8b977fb231d954ed263f22"
+checksum = "0e791a39e5b449777886886ce000180a4b8ad6590549d1fbf197732f475c830b"
 dependencies = [
  "carta-ast",
  "carta-highlight",
@@ -167,9 +167,9 @@ dependencies = [
 
 [[package]]
 name = "carta-highlight"
-version = "0.0.14"
+version = "0.0.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c57c428d82d621c2edd6106431ac99c7ef406cc06744a5e862a2895e3b694b66"
+checksum = "55bac727a4b81f58e94801bf653db39fbed63f1bba273608dc3bf01555925b13"
 dependencies = [
  "fancy-regex",
  "miniz_oxide",
@@ -181,9 +181,9 @@ dependencies = [
 
 [[package]]
 name = "carta-readers"
-version = "0.0.14"
+version = "0.0.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a896fe90210f6713a7774ddbec7976bd660a4487f1f43d3d9b3c298348e12e5"
+checksum = "312cf7abc3c8d054c75e9577ff5534e7e3bf66eae5b87bb045e843f6022ed7be"
 dependencies = [
  "carta-ast",
  "carta-core",
@@ -199,9 +199,9 @@ dependencies = [
 
 [[package]]
 name = "carta-writers"
-version = "0.0.14"
+version = "0.0.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ec1a27f3c8c0a80b6fb6540dbccdc3f392f82699027e2f649767ba06ce3f008"
+checksum = "5a26516403c6276487b1c9a586c2f40aa2b75139eb15713941b7d830e4cd6ad1"
 dependencies = [
  "carta-ast",
  "carta-core",
@@ -212,7 +212,7 @@ dependencies = [
 
 [[package]]
 name = "cartapy"
-version = "2.1.6"
+version = "2.1.7"
 dependencies = [
  "carta",
  "pyo3",
