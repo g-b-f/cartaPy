@@ -136,7 +136,7 @@ using them without the correct installation will raise an `ImportError`
   methods
 - Separate text and binary conversion results
 
-[2.2.0]: https://github.com/g-b-f/cartaPy/compare/2.1.7...2.2.0
+[2.2.0]: https://github.com/g-b-f/cartaPy/compare/2.1.7...v2.2.0
 [2.1.7]: https://github.com/g-b-f/cartaPy/compare/2.1.6...2.1.7
 [2.1.6]: https://github.com/g-b-f/cartaPy/compare/2.1.5...2.1.6
 [2.1.5]: https://github.com/g-b-f/cartaPy/compare/2.1.4...2.1.5
