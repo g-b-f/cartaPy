@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
+## [2.2.0] - 2026-12-01
+
+### Added
+
+  - `to_typst()` 
+  - `to_pdf()`
+  - `to_png()`
+  - `to_svg()`
+
+Note that the latter the methods require `typst` to be installed:
+using them without the correct installation will raise an `ImportError`
+
 ## [2.1.7] - 2026-12-01
 
 ### Changed
@@ -124,8 +136,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
   methods
 - Separate text and binary conversion results
 
-
-[2.1.5]: https://github.com/g-b-f/cartaPy/compare/2.1.4...HEAD
+[2.2.0]: https://github.com/g-b-f/cartaPy/compare/2.1.7...2.2.0
+[2.1.7]: https://github.com/g-b-f/cartaPy/compare/2.1.6...2.1.7
+[2.1.6]: https://github.com/g-b-f/cartaPy/compare/2.1.5...2.1.6
+[2.1.5]: https://github.com/g-b-f/cartaPy/compare/2.1.4...2.1.5
 [2.1.4]: https://github.com/g-b-f/cartaPy/compare/v2.1.3...2.1.4
 [2.1.3]: https://github.com/g-b-f/cartaPy/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/g-b-f/cartaPy/compare/v2.1.1...v2.1.2
