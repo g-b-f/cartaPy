@@ -159,6 +159,16 @@ class TestConvertToAndFromFiles:
         out = self.test_files_path / "test.pdf"
         assert out.read_bytes() == pdf
 
+    def test_convert_to_png(self):
+        png = convert(markdown).from_markdown.to_png()
+        out = self.test_files_path / "test.png"
+        assert out.read_bytes() == png
+
+    def test_convert_to_svg(self):
+        svg = convert(markdown).from_markdown.to_svg()
+        out = self.test_files_path / "test.svg"
+        assert out.read_text() == svg
+
     @pytest.mark.parametrize(
         ("file_name", "expected_fragments"),
         [

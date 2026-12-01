@@ -71,15 +71,14 @@ class From:
         to_spec = self._with_disabled_extensions(to, disable_extensions)
         return _cartapy_rust_wrapper.convert(from_spec, to_spec, self._document._data, extensions=enable_extensions, **kwargs) # type: ignore[return-value]
 
-    def to_pdf(
-        self, 
+    def _typst_compile(
+        self,
+        format: str,
         pdf_standards: PDFStandards = [],
         timestamp: CreationTimestamp | None = None,
         **kwargs
     ) -> bytes:
-        '''
-        Compile the document to PDF. Requires `typst` to be installed.
-        '''
+    
         try:
             import typst
         except ImportError:
@@ -95,10 +94,40 @@ class From:
 
         assert isinstance(typst_doc, str), f"expected string but got {type(typst_doc)}"
         return typst.compile(
-            input=typst_doc.encode(),
-            output=None,
+            input = typst_doc.encode(),
+            output = None,
+            format = format,  #type: ignore[reportArgumentType]
+            pdf_standards = pdf_standards,
+            timestamp = timestamp,
+        ) # type: ignore[reportCallIssue]
+        
+    def to_svg(self, **kwargs) -> str:
+        '''
+        Convert the document to SVG. Requires `typst` to be installed.
+        '''
+        return self._typst_compile(format = "svg", **kwargs).decode()
+    
+    def to_png(self, **kwargs) -> bytes:
+        '''
+        Convert the document to PNG. Requires `typst` to be installed.
+        '''
+        return self._typst_compile(format = "png", **kwargs)
+    
+    def to_pdf(
+        self, 
+        pdf_standards: PDFStandards = [],
+        timestamp: CreationTimestamp | None = None,
+        **kwargs
+    ) -> bytes:
+        '''
+        Convert the document to PDF. Requires `typst` to be installed.
+        '''
+
+        return self._typst_compile(
+            format="pdf",
             pdf_standards = pdf_standards,
             timestamp=timestamp,
+            **kwargs
         )
 
     def to_asciidoc(self,
