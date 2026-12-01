@@ -49,7 +49,6 @@ class TestSimpleConversions:
         binary = get_conversion(get_from_obj("sample", "markdown"), binary_format)
         get_conversion(get_from_obj(binary, binary_format), "markdown")
 
-
 class TestConversionsWithOptions:
     def test_to_html_with_toc_and_standalone(self):
         input_md = "# Title\n\nSome text."
@@ -141,7 +140,7 @@ class TestConversionsWithOptions:
             from_obj.to_epub(docx_reference_doc=b"ref") # type: ignore[reportCallIssue]
 
 
-class TestConvertFromFile:
+class TestConvertToAndFromFiles:
     test_files_path = Path(__file__).resolve().parent / "test_files"
 
     test_files = [
@@ -154,7 +153,12 @@ class TestConvertFromFile:
         file_in.write_text(markdown)
         res = convert(file_in).from_markdown.to_html()
         assert res == html
-        
+
+    def test_convert_to_pdf(self):
+        pdf = convert(markdown).from_markdown.to_pdf(timestamp=0, pdf_standards="2.0")
+        out = self.test_files_path / "test.pdf"
+        assert out.read_bytes() == pdf
+
     @pytest.mark.parametrize(
         ("file_name", "expected_fragments"),
         [

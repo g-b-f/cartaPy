@@ -1,4 +1,6 @@
-from typing import Literal
+from __future__ import annotations
+import datetime
+from typing import Literal, Optional
 
 WrapMode = Literal["auto", "none", "preserve"]
 MathMethod = Literal["plain", "mathjax", "katex"]
@@ -36,3 +38,25 @@ Extension = Literal[
     "auto_identifiers",
     "gfm_auto_identifiers",
 ]
+
+CreationTimestamp = int | datetime.datetime
+PDFStandard = Literal[
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "2.0",
+    "a-1a",
+    "a-1b",
+    "a-2a",
+    "a-2b",
+    "a-2u",
+    "a-3a",
+    "a-3b",
+    "a-3u",
+    "a-4",
+    "a-4e",
+    "a-4f",
+    "ua-1",
+]
+PDFStandards = Optional[PDFStandard | list[PDFStandard]]

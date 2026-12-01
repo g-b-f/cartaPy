@@ -8,7 +8,7 @@ from io import TextIOWrapper, BufferedReader
 
 if TYPE_CHECKING:
     from carta import _cartapy_rust_wrapper # type: ignore[reportMissingModuleSource]
-    from carta.options import Extension, MathMethod, WrapMode
+    from carta.options import Extension, MathMethod, WrapMode, CreationTimestamp, PDFStandards
 else:
     import _cartapy_rust_wrapper
     from .options import Extension, MathMethod, WrapMode
@@ -70,6 +70,36 @@ class From:
         from_spec = self._with_disabled_extensions(self.from_format, disable_extensions)
         to_spec = self._with_disabled_extensions(to, disable_extensions)
         return _cartapy_rust_wrapper.convert(from_spec, to_spec, self._document._data, extensions=enable_extensions, **kwargs) # type: ignore[return-value]
+
+    def to_pdf(
+        self, 
+        pdf_standards: PDFStandards = [],
+        timestamp: CreationTimestamp | None = None,
+        **kwargs
+    ) -> bytes:
+        '''
+        Compile the document to PDF. Requires `typst` to be installed.
+        '''
+        try:
+            import typst
+        except ImportError:
+            raise ImportError(
+                "To use `.to_pdf()` you must have typst installed. "
+                "Please do `pip install typst`"
+            )
+
+        if self.from_format == "typst":
+            typst_doc = self._document._data
+        else:
+            typst_doc = self.to_typst(**kwargs)
+
+        assert isinstance(typst_doc, str), f"expected string but got {type(typst_doc)}"
+        return typst.compile(
+            input=typst_doc.encode(),
+            output=None,
+            pdf_standards = pdf_standards,
+            timestamp=timestamp,
+        )
 
     def to_asciidoc(self,
         *,
