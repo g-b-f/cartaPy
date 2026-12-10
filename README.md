@@ -34,7 +34,7 @@ from pathlib import Path
 docx_path = Path("example.docx")
 html = convert(docx_path).from_docx.to_html()
 
-with open("example.pdf", "wb") as f:
+with open("example.pdf", "wb") as f: # requires the `typst` python package
     epub = convert(html).from_html.to_pdf()
     f.write(epub)
 
