@@ -86,9 +86,11 @@ if TYPE_CHECKING:
     from carta import _cartapy_rust_wrapper # type: ignore[reportMissingModuleSource]
     from carta.options import Extension, MathMethod, WrapMode, CreationTimestamp, PDFStandards
 else:
-    import _cartapy_rust_wrapper
+    try:
+        from . import _cartapy_rust_wrapper
+    except ImportError:
+        import _cartapy_rust_wrapper
     from .options import Extension, MathMethod, WrapMode
-
 
 def _get_binary_version() -> str:
     return _cartapy_rust_wrapper.get_binary_version()
