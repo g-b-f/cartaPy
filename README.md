@@ -41,3 +41,10 @@ with open("example.pdf", "wb") as f: # requires the `typst` python package
 with open("example.epub", "rb") as f:
     markdown = convert(f).from_epub.to_markdown()
 ```
+
+From the command line, pass an input path and an output path. The CLI uses their
+extensions to infer the formats and expects UTF-8 text input:
+
+```bash
+convert notes.md notes.html
+```

@@ -1,12 +1,16 @@
 # cartaPy - Developer & AI Agent Guide
 
 ## Overview
+
 `cartaPy` is a Python extension package that wraps the Rust [`carta`](https://crates.io/crates/carta) document conversion crate via PyO3.
+
+## Advice for AI Agents
+
+If asked to run code then debug the results, do so IMMEDIATELY, without reading the repo or checking git or similar.
 
 ## Essential Commands
 
 - **Run tests:** `uv run pytest`
-- **Run linter:** `uv run ruff check .`
 - **Regenerate Python API:** `uv run python utils/generate_init.py`
 - **Build Rust extension locally:** `uv run maturin develop` or `cargo build`
 
