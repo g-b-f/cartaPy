@@ -14,6 +14,9 @@ classifiers = [
 keywords = ["document", "converter", "conversion", "pandoc", "carta"]
 dynamic = ["version"]
 
+[project.scripts]
+convert = "carta.cli:main"
+
 [project.urls]
 Repository = "https://github.com/g-b-f/cartapy"
 
@@ -37,6 +40,8 @@ check_untyped_defs = true
 follow_untyped_imports = true
 
 [tool.maturin]
+python-source = "."
+module-name = "carta._cartapy_rust_wrapper"
 include = ["carta/*"]
 bindings = "pyo3"
 
