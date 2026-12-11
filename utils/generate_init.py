@@ -1,68 +1,21 @@
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
+
+from carta.formats import (
+    binary_formats,
+    docx_formats,
+    epub_formats,
+    format_mapping_extras,
+    formats,
+    input_only_formats,
+    output_only_formats,
+)
 
 tab = " " * 4
 tab2 = tab * 2
 tab3 = tab * 3
 
 init_file = Path(__file__).parent.parent / "carta" / "__init__.py"
-
-formats = {
-    "commonmark",
-    "commonmark_x",
-    "markdown",
-    "gfm",
-    "markdown_strict",
-    "markdown_mmd",
-    "markdown_phpextra",
-    "json",
-    "native",
-    "html",
-    "html5",
-    "html4",
-    "plain",
-    "csv",
-    "tsv",
-    "opml",
-    "rst",
-    "ipynb",
-    "mediawiki",
-    "dokuwiki",
-    "jira",
-    "man",
-    "latex",
-    "org",
-    "rtf",
-    "docx",
-    "epub",
-    "epub3",
-    "epub2",
-    "odt",
-    "typst",
-    "asciidoc",
-    "beamer",
-    "revealjs",
-    "typst",
-    "docbook"
-}
-
-format_mapping_extras = {
-    "github_markdown": "gfm",
-    "markdown_github": "gfm",
-    "jupyter": "ipynb",
-    "jupyter_notebook": "ipynb",
-    "restructured_text": "rst",
-    "multimarkdown": "markdown_mmd",
-    "open_document_text": "odt"
-}
-
-epub_formats = {"epub", "epub2", "epub3"}
-docx_formats = {"docx"}
-odt_formats = {"odt"}
-binary_formats = epub_formats | docx_formats | odt_formats
-
-input_only_formats = {"html5", "csv", "tsv"}
-output_only_formats = {"epub2", "epub3"}
 
 
 def get_format_mapping(includes: set[str], excludes: set[str]):

@@ -3,9 +3,21 @@ from pathlib import Path
 
 import pytest
 
-from carta.cli import MIME, Converter, main
+from carta.cli import MIME, Converter, main, extension_mapping
+from carta.formats import formats
 
 
+class TestFormats:
+    def test_all_init_formats_present_in_cli(self):
+        skipped = {"beamer", "markdown", "commonmark", "revealjs", "html"}
+        for format in formats:
+            fmt = format.split("_")[0]  # e.g. "markdown_strict" -> "markdown"
+            if fmt in skipped:  # covered by gfm
+                continue
+            if fmt[-1].isdigit():  # e.g. "epub2", "epub3"
+                continue
+            assert fmt in set(extension_mapping.values()), f"{fmt} is missing from carta.cli.extension_mapping"
+        
 class TestMIME:
     def test_mime_guess_and_string_representation(self):
         mime = MIME.guess(Path("document.html.gz"))

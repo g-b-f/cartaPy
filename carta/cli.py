@@ -8,6 +8,58 @@ from pathlib import Path
 from carta import Document, From, convert
 
 
+
+extension_mapping = {
+    "1": "man",
+    "2": "man",
+    "3": "man",
+    "4": "man",
+    "5": "man",
+    "6": "man",
+    "7": "man",
+    "8": "man",
+    "9": "man",
+    "adoc": "asciidoc",
+    "asciidoc": "asciidoc",
+    "csv": "csv",
+    "dbk": "docbook",
+    "docbook": "docbook",
+    "docx": "docx",
+    "dokuwiki": "dokuwiki",
+    "epub": "epub",
+    "htm": "html5",
+    "html": "html5",
+    "ipynb": "ipynb",
+    "jira": "jira",
+    "json": "json",
+    "latex": "latex",
+    "ltx": "latex",
+    "man": "man",
+    "markdown": "gfm",
+    "md": "gfm",
+    "mdown": "gfm",
+    "mdwn": "gfm",
+    "mediawiki": "mediawiki",
+    "mkd": "gfm",
+    "mkdn": "gfm",
+    "mmd": "markdown_mmd",
+    "native": "native",
+    "odt": "odt",
+    "opml": "opml",
+    "org": "org",
+    "rest": "rst",
+    "rst": "rst",
+    "rtf": "rtf",
+    "tab": "tsv",
+    "tex": "latex",
+    "text": "plain",
+    "tsv": "tsv",
+    "txt": "plain",
+    "typ": "typst",
+    "wiki": "mediawiki",
+}
+
+
 def get_paths() -> tuple[Path, Path]:
     parser = argparse.ArgumentParser(description="cartaPy CLI")
     parser.add_argument(
